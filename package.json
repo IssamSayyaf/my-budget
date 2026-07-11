@@ -1,0 +1,18 @@
+{
+  "name": "my-budget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted envelope budgeting + investments. One SQLite file, nothing leaves your machine.",
+  "type": "module",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install && npm --prefix client run build && npm --prefix server run seed",
+    "start": "npm --prefix server run start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "verify": "npm --prefix server run verify"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

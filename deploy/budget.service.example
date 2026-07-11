@@ -1,0 +1,29 @@
+# Optional (Linux): run My Budget as a systemd user service — starts at boot,
+# restarts on crash, no terminal needed.
+#
+#   1. Edit the two paths below (where you cloned the repo, where node lives —
+#      `which node` tells you).
+#   2. cp deploy/budget.service.example ~/.config/systemd/user/budget.service
+#   3. systemctl --user daemon-reload && systemctl --user enable --now budget
+#   4. loginctl enable-linger   # start at boot even before you log in
+#
+# Logs: journalctl --user -u budget -f
+#
+# On Windows there is no systemd — double-click run.bat, or register
+# `npm start` with Task Scheduler ("At log on") for the same effect.
+
+[Unit]
+Description=My Budget (API + Telegram bot + web app)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/CHANGE/ME/path-to-repo/server
+ExecStart=/CHANGE/ME/path-to-node/node src/index.js
+Restart=always
+RestartSec=5
+# node's folder must be on PATH; add the folder of the `claude` CLI too if
+# you use the Claude assistant backend.
+Environment=PATH=/CHANGE/ME/path-to-node-dir:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,19 @@
+{
+  "name": "budget-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local envelope-budgeting API. SQLite file on disk, nothing leaves the machine.",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "seed": "node src/seed.js",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "better-sqlite3": "^11.10.0",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2"
+  }
+}

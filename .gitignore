@@ -1,0 +1,22 @@
+# ── personal data — NEVER commit ───────────────────────────────────────────
+# Your config (Telegram token, chat id, …). Share .env.example instead.
+.env
+# The ledger itself + backups, generated reports, receipt scratch files.
+server/data/
+*.db
+*.db-wal
+*.db-shm
+
+# ── local tool state ────────────────────────────────────────────────────────
+.claude/settings.local.json*
+*.log
+
+# ── python leftovers ────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# ── node ────────────────────────────────────────────────────────────────────
+node_modules/
+client/dist/
