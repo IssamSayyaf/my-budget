@@ -8,8 +8,27 @@ assistant — details below).
 
 **Contributions are very welcome — this project is looking for people to help
 develop it.** See [CONTRIBUTING.md](CONTRIBUTING.md) for the three rules of
-the codebase and a list of wanted features (recurring transactions, CSV
-import, multi-currency, dark mode, translations, Docker…). MIT licensed.
+the codebase and the [open issues](../../issues) for wanted features
+(recurring transactions, CSV import, multi-currency, dark mode,
+translations, Docker…) — several are labeled `good first issue`.
+MIT licensed.
+
+## Screenshots
+
+**Dashboard** — month KPIs, spending donut, balance and net-worth charts,
+one-click Excel reports:
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+**Wallets** — envelopes with allocation / funded / spent / rollover and
+automatic month-to-month carryover:
+
+![Wallets](docs/screenshots/wallets.png)
+
+**Assistant** — chat about your money (Claude or a 100% local Ollama model);
+every action it proposes needs your approval:
+
+![Assistant](docs/screenshots/assistant.png)
 
 ## Quick start
 

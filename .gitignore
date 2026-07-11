@@ -20,3 +20,6 @@ __pycache__/
 # ── node ────────────────────────────────────────────────────────────────────
 node_modules/
 client/dist/
+
+# local drafts (LinkedIn/Reddit posts) and raw screenshots
+images/
