@@ -64,6 +64,34 @@ To run it permanently on Linux (start at boot, restart on crash), see
 register `run.bat` in Task Scheduler ("At log on").
 </details>
 
+
+
+## Docker
+
+Run the application using Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+The application will be available at:
+
+```
+http://127.0.0.1:4000
+```
+
+### Persistent data
+
+The SQLite database and backups are stored in a persistent Docker volume.
+
+The application configuration is read from the local `.env` file.
+
+Stop the application with:
+
+```bash
+docker compose down
+```
+
 ## Configuration — one file: `.env`
 
 All personal settings live in a single `.env` file at the project root

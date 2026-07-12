@@ -63,6 +63,16 @@ app.use((err, req, res, next) => {
   res.status(err.status || 500).json({ error: err.message || 'internal error' });
 });
 
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(`budget API on http://127.0.0.1:${PORT}  (db: ${DB_PATH})`);
+// Binds to 127.0.0.1 by default (see the file header). The one override is
+// HOST, used inside the Docker image so the process is reachable from the
+// container's network namespace — the compose file still only publishes the
+// port to 127.0.0.1 on the *host*, so nothing changes for the outside world.
+// displayHost is purely cosmetic: it makes the log line always print the
+// address you should actually browse to, even when internally bound to
+// 0.0.0.0 inside a container.
+const HOST = process.env.HOST || '127.0.0.1';
+const displayHost = HOST === '0.0.0.0' ? '127.0.0.1' : HOST;
+
+app.listen(PORT, HOST, () => {
+  console.log(`budget API on http://${displayHost}:${PORT}  (db: ${DB_PATH})`);
 });
