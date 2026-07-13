@@ -1,0 +1,25 @@
+services:
+  budget:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: my-budget
+
+    ports:
+      - "127.0.0.1:4000:4000"
+
+    environment:
+      HOST: "0.0.0.0"
+
+    env_file:
+      - path: .env
+        required: false
+
+    volumes:
+      - budget-data:/app/server/data
+
+    restart: unless-stopped
+
+volumes:
+  budget-data:
